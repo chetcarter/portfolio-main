@@ -1,4 +1,4 @@
-import {withSentryConfig} from '@sentry/nextjs';
+import {withSentryConfig} from '@sentry/nextjs/config';
 import {SENTRY_ORG, SENTRY_PROJECT} from './sentry.shared.mjs';
 
 // `output: 'export'` means there is no server runtime at all — every route is
