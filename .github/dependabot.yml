@@ -13,19 +13,21 @@ updates:
     open-pull-requests-limit: 0
 
     ignore:
-      # Next 16 was proposed as an automated security bump (PR #7) and closed
-      # deliberately. Every Next advisory currently open against this repo
-      # targets server-side surface — Image Optimizer, Server Actions, RSC
-      # request handling, middleware, rewrites — and this site builds with
+      # Next 16 was proposed as an automated security bump (PR #7, back when
+      # the site was on 14) and closed deliberately. The site has since moved
+      # to 15, which still gets security patches: 15.5.29 (PR #42) closed every
+      # open Next advisory. The Next advisories this repo has seen mostly target
+      # server-side surface — Image Optimizer, Server Actions, RSC request
+      # handling, middleware, Edge routes, ISR — and this site builds with
       # `output: 'export'`, so none of that runs at deploy time.
       #
-      # Going 14 -> 16 is a two-major migration touching the App Router and the
-      # build, and it buys no real risk reduction on a static export. It should
+      # Going 15 -> 16 is a major migration touching the App Router and the
+      # build, and it buys little risk reduction on a static export. It should
       # happen as its own deliberate change, not as an auto-merged security PR.
       #
-      # Note this pins the *reason*, not the dependency: 14.x and 15.x updates
-      # still come through, and removing these two lines re-enables 16.x when
-      # the migration is actually wanted.
+      # Note this pins the *reason*, not the dependency: 15.x updates still
+      # come through, and removing these two lines re-enables 16.x when the
+      # migration is actually wanted.
       - dependency-name: "next"
         versions: ["16.x"]
 
