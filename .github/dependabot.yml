@@ -28,3 +28,15 @@ updates:
       # the migration is actually wanted.
       - dependency-name: "next"
         versions: ["16.x"]
+
+      # Tailwind 4 was proposed as an automated security bump (PR #40, for a
+      # postcss-selector-parser advisory) and closed deliberately. It cannot
+      # pass CI as a version bump: v4 moves the PostCSS plugin to
+      # `@tailwindcss/postcss` and changes the `darkMode` config type, so it
+      # needs config and stylesheet changes. That advisory was fixed within
+      # 3.x anyway (postcss-selector-parser 6.1.6, PR #48).
+      #
+      # As with `next` above, 3.x updates still come through; remove these two
+      # lines when the v4 migration is actually wanted.
+      - dependency-name: "tailwindcss"
+        versions: ["4.x"]
