@@ -41,14 +41,23 @@ Sentry.init({
   // portfolio, and 100% tracing burns the quota for no extra signal.
   tracesSampleRate: 0.1,
 
-  // Enable logs to be sent to Sentry
-  enableLogs: true,
-
   // Errors are still captured at 100%; only performance traces are sampled.
+  // (`enableLogs` was removed in SDK v11: logs are sent whenever the logger
+  // API is used, so there is no switch to set.)
 
-  // Don't attach visitor PII (IP address, headers, cookies) to events.
-  // https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/options/#sendDefaultPii
-  sendDefaultPii: false,
+  // Don't attach visitor PII to events. v11 replaced `sendDefaultPii: false`
+  // with `dataCollection`, and an unset `dataCollection` collects *everything*
+  // — user info (which is what turns on automatic IP addresses), cookies, all
+  // headers. Spell out the v10 behaviour instead of inheriting that default:
+  // only the two headers the v10 browser SDK always sent, which Sentry needs
+  // to show the browser and OS.
+  // https://docs.sentry.io/platforms/javascript/guides/nextjs/migration/v10-to-v11/
+  dataCollection: {
+    userInfo: false,
+    cookies: false,
+    httpHeaders: {request: {allow: ["User-Agent", "Referer"]}, response: false},
+    httpBodies: [],
+  },
 
   // Extensions and embedded browsers throw inside our page constantly. None of
   // it is actionable and none of it is ours.
