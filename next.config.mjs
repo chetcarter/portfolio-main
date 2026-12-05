@@ -44,24 +44,22 @@ export default withSentryConfig(nextConfig, {
     },
   },
 
-  release: {
-    // Attach the commits in this release to it, so Sentry can match the
-    // `Fixes ISSUE-ID` trailers in commit messages and auto-resolve.
-    //
-    // This needs three things to line up, and all three were missing: a
-    // SENTRY_AUTH_TOKEN at build time (without it the plugin skips release
-    // creation entirely — which is why no release existed for any commit
-    // after 2026-08-27), a non-shallow checkout for `auto` to walk history,
-    // and the GitHub repository linked in Sentry's integration settings.
-    setCommits: {
-      auto: true,
-      // Commit association is a convenience. If Sentry cannot match the repo
-      // or finds nothing new, say so in the log and carry on — a deploy that
-      // is otherwise healthy must not fail over release bookkeeping.
-      ignoreMissing: true,
-      ignoreEmpty: true,
-    },
-  },
+  // `release.setCommits` is deliberately left unset. Commits are still
+  // attached to each release, so Sentry can match `Fixes ISSUE-ID` trailers
+  // and auto-resolve: when unset, SDK v11 defaults to automatic commit
+  // association that logs and carries on if it fails. A deploy that is
+  // otherwise healthy must not fail over release bookkeeping.
+  //
+  // An explicit `setCommits` would *lose* that safety. v11's CLI dropped the
+  // `ignoreMissing`/`ignoreEmpty` toggles this block used to set, and only
+  // the default carries the internal flag that makes failure non-fatal; with
+  // an override, a failure skips release finalization and the deploy record.
+  //
+  // It still needs three things to line up: a SENTRY_AUTH_TOKEN at build time
+  // (without it the plugin skips release creation entirely — which is why no
+  // release existed for any commit after 2026-08-27), a non-shallow checkout
+  // for history to walk, and the GitHub repository linked in Sentry's
+  // integration settings.
 
   // `automaticVercelMonitors` was set here and is now deprecated. Rather than
   // move it to `webpack.automaticVercelMonitors`, it is dropped: it creates
